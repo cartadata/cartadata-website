@@ -21,6 +21,7 @@
 # Accords recueillis par Mathieu (18/11/2026 ; Chahan le 20/11/2026). Cursus donnés par Mathieu (19/11/2026).
 # Photos (19/11/2026) : LinkedIn, fournies et attribuées par Mathieu ; Owen et Chahan = portraits de la page de l'École ;
 # Mathias = recadrage d'une photo de groupe (basse définition). Pas de photo pour les experts hors bureau (décision 19/11).
+# Experts du pôle Transcription (rouvert le 04/12/2026) : noms, cursus et accords donnés par Mathieu le 04/12/2026.
 annee: "2026-2027"
 membres:
   # --- Bureau élu (AG du 3 novembre 2026) ---
@@ -79,4 +80,12 @@ membres:
   - nom: "Chiara Tedesco"
     poles: ["vision"]
     parcours: "Master 2 Humanités numériques"
+    accord: true
+  - nom: "Célian Duhayon"
+    poles: ["transcription"]
+    parcours: "Master 2 Technologies numériques appliquées à l'histoire"
+    accord: true
+  - nom: "Gabriel Grelier"
+    poles: ["transcription"]
+    parcours: "Archiviste-paléographe diplômé"
     accord: true

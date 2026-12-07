@@ -20,7 +20,7 @@ enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "rss"]
 
 [params]
-description = "CartaData, aspirante Junior-Entreprise de l'École nationale des chartes – PSL : HTR, géolocalisation, computer vision et histoire de l'art, structuration de données pour les fonds patrimoniaux."
+description = "CartaData, aspirante Junior-Entreprise de l'École nationale des chartes – PSL : HTR, géolocalisation, computer vision et histoire de l'art, structuration de données, transcription pour les fonds patrimoniaux."
 author = "CartaData"
 # Origine absolue, pour og:url / og:image / canonical uniquement (cf. head.html).
 # Si un domaine de l'École remplace cartadata.github.io, le changer ici.
@@ -75,14 +75,19 @@ url = "/poles/donnees/"
 weight = 4
 
 [[menus.main]]
+name = "Transcription"
+url = "/poles/transcription/"
+weight = 5
+
+[[menus.main]]
 name = "L'association"
 url = "/association/"
-weight = 5
+weight = 6
 
 [[menus.main]]
 name = "Contact"
 url = "/contact/"
-weight = 6
+weight = 7
 
 ############################# Build ##############################
 [build]

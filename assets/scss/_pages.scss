@@ -173,6 +173,24 @@
   dd { margin: 0; font-family: $font-titre; font-size: 1.2rem; color: $encre; }
 }
 
+// Tarifs d'un pôle (partial tarifs.html) -------------------------------------
+.tarif {
+  margin: 0 0 1.25rem;
+  &__valeur { font-family: $font-titre; font-size: 2.1rem; color: $rouge; line-height: 1.1; margin-right: 0.3rem; }
+  &__mention { color: $encre; font-weight: 600; }
+  &__ttc { display: block; color: $gris; margin-top: 0.15rem; }
+  &__repartition { color: $gris; font-size: 0.95rem; margin: 0 0 1.5rem; }
+}
+.tarifs {
+  width: 100%;
+  border-collapse: collapse;
+  th, td { padding: 0.65rem 0.75rem 0.65rem 0; border-bottom: 1px solid $filet; text-align: left; font-weight: 400; }
+  thead th { font-family: $font-mono; font-size: 0.76rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: $gris; border-bottom-color: $encre; padding-top: 0; }
+  tbody th { color: $encre; font-weight: 600; }
+  td { white-space: nowrap; }
+  &__ttc { display: block; color: $gris; font-size: 0.9rem; }
+}
+
 // Contact ------------------------------------------------------------------
 .contact-mail { font-family: $font-titre; font-size: 1.6rem; }
 .contact-bloc .btn-cd { margin-top: 0.5rem; }

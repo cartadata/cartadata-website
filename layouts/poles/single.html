@@ -33,13 +33,19 @@
       <ul class="puces">{{ range .Params.prestations }}<li>{{ . }}</li>{{ end }}</ul>
       {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
     </div>
+    {{/* Colonne de droite : les méthodes ; à défaut, les tarifs (sinon ils ont leur section, plus bas). */}}
     {{ with .Params.methodes }}
     <div class="col-lg-6">
       <h2 class="h-section">Méthodes et outils</h2>
       <ul class="puces puces--discretes">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
     </div>
-    {{ end }}
+    {{ else }}{{ with .Params.tarifs }}
+    <section class="col-lg-6" aria-labelledby="titre-tarifs">{{ partial "tarifs.html" . }}</section>
+    {{ end }}{{ end }}
   </div>
+  {{ if and .Params.tarifs .Params.methodes }}
+  <section class="section-bas" aria-labelledby="titre-tarifs">{{ partial "tarifs.html" .Params.tarifs }}</section>
+  {{ end }}
 
   {{/* Démos du pôle (data/demos.yml). */}}
   {{ $demos := slice }}

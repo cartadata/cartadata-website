@@ -1,6 +1,6 @@
 ---
 title: "Accueil"
-description: "CartaData, aspirante Junior-Entreprise de l'École nationale des chartes – PSL : HTR, géolocalisation, computer vision et histoire de l'art, structuration de données pour les fonds patrimoniaux."
+description: "CartaData, aspirante Junior-Entreprise de l'École nationale des chartes – PSL : HTR, géolocalisation, computer vision et histoire de l'art, structuration de données, transcription pour les fonds patrimoniaux."
 surtitre: "Aspirante Junior-Entreprise de l'École nationale des chartes – PSL"
 accroche: "Le savoir-faire des étudiants de l'École au service des fonds patrimoniaux."
 intro: "CartaData réunit des archivistes-paléographes, des étudiants en humanités numériques et des doctorants de l'École nationale des chartes. Nous menons des missions pour des particuliers et des institutions culturelles : services d'archives, bibliothèques, musées, laboratoires de recherche."
