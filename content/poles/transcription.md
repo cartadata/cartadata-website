@@ -3,10 +3,11 @@ title: "Transcription"
 court: "Transcription"
 numero: "VII"
 weight: 7
-accroche: "Transcription et traduction de documents anciens et contemporains, en français et en latin, par nos archivistes-paléographes et nos étudiants."
+accroche: "Un service de transcription de documents anciens et contemporains, pour les chercheurs, les archivistes et les institutions, mais aussi les particuliers, généalogistes et autres érudits."
 prestations:
   - "Transcription et traduction de documents en français et en latin."
   - "Vérification et correction de transcriptions existantes."
+  - "D'autres langues, plus rares, sont possibles et se discutent au cas par cas : occitan, anglo-normand, picard, flamand, moyen néerlandais, voire allemand ancien."
 # Tarif de l'heure facturée (décembre 2026) et temps compté par page selon sa difficulté.
 # Les prix par page sont calculés par le gabarit (partial tarifs.html), jamais saisis ici.
 tarifs:
