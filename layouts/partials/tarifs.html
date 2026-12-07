@@ -1,0 +1,33 @@
+{{/* Tarifs d'un pôle (front matter `tarifs`) : prix de l'heure HT et TTC, puis temps compté par page
+     selon sa difficulté. Les prix par page sont calculés ici (heure x minutes / 60, arrondis à l'euro).
+     Argument : le dictionnaire `tarifs` de la page du pôle. */}}
+{{- $ht := float .heure_ht -}}
+{{- $ttc := float .heure_ttc -}}
+<h2 id="titre-tarifs" class="h-section">Tarifs</h2>
+<p class="tarif">
+  <span class="tarif__valeur">{{ lang.FormatNumber 2 $ht }}&nbsp;€</span> <span class="tarif__mention">HT de l'heure</span>
+  <span class="tarif__ttc">soit {{ lang.FormatNumber 2 $ttc }}&nbsp;€ TTC (TVA à {{ .tva }}&nbsp;%)</span>
+</p>
+{{ with .repartition }}<p class="tarif__repartition">{{ . }}</p>{{ end }}
+{{ with .grille }}
+<table class="tarifs">
+  <caption class="sr-only">Temps compté par page et prix correspondant, selon la difficulté de la page</caption>
+  <thead>
+    <tr><th scope="col">Difficulté de la page</th><th scope="col">Temps compté</th><th scope="col">Soit environ, par page</th></tr>
+  </thead>
+  <tbody>
+    {{- range . }}
+    {{- $pht := slice }}{{ $pttc := slice }}
+    {{- range .minutes }}
+      {{- $pht = $pht | append (math.Round (div (mul $ht (float .)) 60) | int) }}
+      {{- $pttc = $pttc | append (math.Round (div (mul $ttc (float .)) 60) | int) }}
+    {{- end }}
+    <tr>
+      <th scope="row">{{ .niveau }}</th>
+      <td>{{ delimit .minutes " à " }} minutes</td>
+      <td>{{ delimit $pht " à " }}&nbsp;€ HT <span class="tarifs__ttc">{{ delimit $pttc " à " }}&nbsp;€ TTC</span></td>
+    </tr>
+    {{- end }}
+  </tbody>
+</table>
+{{ end }}
