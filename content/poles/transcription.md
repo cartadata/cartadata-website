@@ -15,7 +15,7 @@ tarifs:
   heure_ttc: 54.15
   tva: 20
   # Répartition du prix HT (proportions arrondies, sans montants).
-  repartition: "Sur ce prix, près de la moitié revient au transcripteur (salaire net), plus d'un tiers aux cotisations sociales, le reste (un cinquième) au fonctionnement de CartaData."
+  repartition: "Sur ce prix, près de la moitié revient au transcripteur (salaire net), plus d'un tiers aux cotisations sociales, le reste (un petit cinquième) au fonctionnement de CartaData."
   grille:
     - niveau: "Facile"
       minutes: [15]
