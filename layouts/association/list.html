@@ -50,14 +50,14 @@
       {{ with site.Params.flyer_url }}
       <section id="flyer" class="flyer" aria-labelledby="titre-flyer">
         <h2 id="titre-flyer" class="h-section">Le flyer</h2>
-        {{ $png := resources.Get "images/flyer/cartadata-flyer.png" }}
+        {{ $apercu := resources.Get "images/flyer/apercu.png" }}
         <a class="flyer__apercu" href="{{ . | relURL }}" target="_blank" rel="noopener">
-          {{ with $png }}{{ $v := .Resize "320x webp q80" }}<img src="{{ $v.RelPermalink }}" width="160" height="{{ div (mul $v.Height 160) $v.Width }}" alt="" loading="lazy">{{ end }}
+          {{ with $apercu }}{{ $v := .Resize "320x webp q80" }}<img src="{{ $v.RelPermalink }}" width="160" height="{{ div (mul $v.Height 160) $v.Width }}" alt="" loading="lazy">{{ end }}
           <span class="sr-only">Flyer de CartaData (PDF, nouvelle fenêtre)</span>
         </a>
         <div>
           <p><a class="btn-cd" href="{{ . | relURL }}" target="_blank" rel="noopener">Télécharger le flyer<span class="sr-only"> (PDF, format A5, nouvelle fenêtre)</span></a></p>
-          <p class="texte-secondaire petit">PDF, format A5, prêt à imprimer.{{ with $png }} Aussi en <a href="{{ .RelPermalink }}" download="cartadata-flyer.png">image PNG</a> pour les écrans et les réseaux.{{ end }}</p>
+          <p class="texte-secondaire petit">PDF, format A5, prêt à imprimer.</p>
         </div>
       </section>
       {{ end }}

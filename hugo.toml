@@ -44,7 +44,7 @@ page_ecole_url = "https://www.chartes.psl.eu/vie-de-campus/vie-etudiante-et-asso
 # de la page de l'École quand elle deviendra une simple redirection.
 brochure_url = "documents/2025-cartadata-brochure-bilan.pdf"
 # Flyer A5 (Canva, pour la communication de l'École) : bloc sur /association/#flyer + lien du pied
-# de page. Aperçu et version PNG : assets/images/flyer/. Vide = rien n'est affiché.
+# de page. Aperçu : assets/images/flyer/apercu.png (rendu du PDF). Vide = rien n'est affiché.
 flyer_url = "documents/cartadata-flyer-a5.pdf"
 
 ################### Navigation principale ####################
