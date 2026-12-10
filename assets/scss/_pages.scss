@@ -201,3 +201,11 @@
   li { margin-bottom: 0.6rem; }
   li::marker { color: $rouge; font-family: $font-mono; font-size: 0.9em; }
 }
+
+// Flyer (L'association, colonne de droite) -----------------------------
+.flyer { display: flex; gap: 1.25rem; align-items: flex-start; margin-top: 3rem; flex-wrap: wrap; }
+.flyer .h-section { flex-basis: 100%; }
+.flyer__apercu { flex: 0 0 auto; line-height: 0; border: 1px solid $filet; }
+.flyer__apercu img { display: block; max-width: 160px; height: auto; }
+.flyer__apercu:hover { border-color: $encre; }
+.flyer > div { flex: 1 1 12rem; }
