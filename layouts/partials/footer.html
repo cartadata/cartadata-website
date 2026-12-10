@@ -1,6 +1,6 @@
 {{/* Pied de page condensé : identité + LinkedIn + page de l'École, puis logo et mentions.
      Mail et devis : dans le bandeau d'appel (partials/appel-contact.html) et sur /contact/.
-     Pas de plan du site (le menu suffit) ; le bilan est sur /association/. */}}
+     Pas de plan du site (le menu suffit) ; le bilan et le flyer sont sur /association/. */}}
 <footer class="site-footer">
   <div class="container">
     <div class="site-footer__haut">
@@ -10,6 +10,7 @@
       </p>
       <ul class="list-unstyled site-footer__liens">
         {{ with site.Params.linkedin_url }}<li><a href="{{ . }}" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> : CartaData (nouvelle fenêtre)</span></a></li>{{ end }}
+        {{ if site.Params.flyer_url }}<li><a href="{{ "association/#flyer" | relURL }}">Flyer à imprimer</a></li>{{ end }}
         {{ with site.Params.page_ecole_url }}<li><a href="{{ . }}" target="_blank" rel="noopener">Notre page sur le site de l'École<span class="sr-only"> (nouvelle fenêtre)</span></a></li>{{ end }}
       </ul>
     </div>
