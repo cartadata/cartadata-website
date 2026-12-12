@@ -4,7 +4,7 @@
      · RGAA 12.7 — lien d'évitement, visible à la prise de focus ;
      · RGAA 12.6 — landmarks header / main / footer. */}}
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr"{{ with site.Params.noel }}{{ if .actif }} data-noel="{{ .debut }} {{ .fin }}"{{ end }}{{ end }}>
 {{- partial "head.html" . -}}
 <body class="page-{{ .Section | default "accueil" }}{{ if site.Params.bordures }} avec-bordures{{ end }}">
   <a class="skip-link" href="#contenu">Aller au contenu principal</a>
@@ -13,6 +13,10 @@
     {{- block "main" . }}{{- end }}
   </main>
   {{- partial "footer.html" . -}}
+  {{- if site.Params.bordures }}
+  {{ partial "neige.html" (dict "classe" "neige--gauche") }}
+  {{ partial "neige.html" (dict "classe" "neige--droite") }}
+  {{- end }}
   {{- $js := resources.Get "js/site.js" | minify | fingerprint -}}
   <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 </body>

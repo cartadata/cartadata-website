@@ -14,6 +14,45 @@
     });
   }
 
+  // Noël : neige et bonnet entre deux dates (data-noel="MM-JJ MM-JJ" sur <html>, cf. hugo.toml).
+  // Le choix du visiteur tient le temps de l'onglet (sessionStorage, aucun cookie).
+  var racine = document.documentElement;
+  var dates = (racine.getAttribute('data-noel') || '').split(' ');
+  if (dates.length === 2) {
+    var d = new Date();
+    var jour = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    var enSaison = dates[0] <= dates[1]
+      ? jour >= dates[0] && jour <= dates[1]
+      : jour >= dates[0] || jour <= dates[1];
+    if (enSaison) {
+      var boutons = document.querySelectorAll('[data-neige]');
+      var regler = function (coupee) {
+        racine.classList.toggle('sans-neige', coupee);
+        boutons.forEach(function (b) {
+          var texte = coupee ? 'Relancer la neige' : 'Arrêter la neige';
+          if (b.classList.contains('bonnet')) {
+            b.title = texte;
+            b.setAttribute('aria-label', texte);
+          } else {
+            b.textContent = texte;
+          }
+        });
+      };
+      var coupee = false;
+      try { coupee = sessionStorage.getItem('neige') === 'non'; } catch (e) { /* stockage bloqué */ }
+      regler(coupee);
+      document.querySelectorAll('.neige-bouton-bloc').forEach(function (b) { b.hidden = false; });
+      racine.classList.add('noel');
+      boutons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          coupee = !coupee;
+          regler(coupee);
+          try { sessionStorage.setItem('neige', coupee ? 'non' : 'oui'); } catch (e) { /* idem */ }
+        });
+      });
+    }
+  }
+
   // Démos : le cadre du service tiers n'est créé qu'au clic.
   document.querySelectorAll('.demo__cadre[data-embed]').forEach(function (cadre) {
     var lien = cadre.querySelector('.demo__charger');

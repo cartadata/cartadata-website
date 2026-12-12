@@ -2,6 +2,7 @@
      Mail et devis : dans le bandeau d'appel (partials/appel-contact.html) et sur /contact/.
      Pas de plan du site (le menu suffit) ; le bilan et le flyer sont sur /association/. */}}
 <footer class="site-footer">
+  {{ partial "neige.html" dict }}
   <div class="container">
     <div class="site-footer__haut">
       <p class="site-footer__id">
@@ -22,7 +23,7 @@
         <span class="sr-only"> (nouvelle fenêtre)</span>
       </a>
       {{ end }}
-      <p class="mb-0">© {{ now.Year }} CartaData · <a href="{{ "mentions-legales/" | relURL }}">Mentions légales</a></p>
+      <p class="mb-0">© {{ now.Year }} CartaData · <a href="{{ "mentions-legales/" | relURL }}">Mentions légales</a>{{ if site.Params.noel.actif }}<span class="neige-bouton-bloc" hidden> · <button type="button" class="neige-bouton" data-neige>Arrêter la neige</button></span>{{ end }}</p>
     </div>
   </div>
 </footer>
