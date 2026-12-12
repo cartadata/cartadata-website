@@ -3,12 +3,27 @@
      (classe `no-js` retirée par le script), donc toujours accessible. */}}
 <header class="site-header">
   <div class="container site-header__inner">
+    <div class="site-header__logo">
     <a class="site-header__brand" href="{{ site.Home.RelPermalink }}">
       {{ with resources.Get "images/logos/cartadata.png" }}
       {{ $logo := .Resize "146x webp" }}
       <img src="{{ $logo.RelPermalink }}" width="73" height="50" alt="CartaData — accueil">
       {{ end }}
     </a>
+    {{ if site.Params.noel.actif }}
+    {{/* Bonnet de Noël, posé sur le C (le logo n'est pas modifié) : coupe ou relance la neige. */}}
+    <button type="button" class="bonnet" data-neige title="Arrêter la neige" aria-label="Arrêter la neige">
+      <svg viewBox="0 0 32 26" aria-hidden="true" focusable="false">
+        <g transform="rotate(-12 16 20)" stroke-linejoin="round">
+          <path fill="#bd1f3a" stroke="#951629" stroke-width=".8" d="M7 19C8 10 12 3.5 18 3.5c5 0 8.500 3 10 8.500-2.500-1.800-4.500-2-6-1 1.500 2.500 2.300 5 2.500 8z"/>
+          <path fill="none" stroke="#951629" stroke-width=".9" stroke-linecap="round" d="M22 11c-1-1.600-2.400-2.600-4-3"/>
+          <circle cx="28" cy="13.500" r="2.700" fill="#fff" stroke="#951629" stroke-width=".8"/>
+          <rect x="4.500" y="17.500" width="22.500" height="5.200" rx="2.600" fill="#fff" stroke="#951629" stroke-width=".8"/>
+        </g>
+      </svg>
+    </button>
+    {{ end }}
+    </div>
     <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
       Menu
     </button>

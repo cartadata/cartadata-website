@@ -1,0 +1,136 @@
+// Habillage de Noel : neige sur les fonds sombres (bordures TEI, bandeau rouge, pied de page)
+// et bonnet sur le C du logo. Tout est masque tant que site.js n'a pas pose la classe `noel`
+// sur <html> (dates : params.noel, hugo.toml). Classe `sans-neige` : neige coupee par le visiteur.
+// Gros flocons : asterisques typographiques a six branches, un element chacun (partials/neige.html)
+// pour que chute, vitesse et rotation soient propres a chaque flocon.
+// Animation par `transform` seulement (pas de redessin), donc legere meme sur telephone.
+// Deux motifs SVG repetes, semes irregulierement (largeur x hauteur de tuile).
+$loin-l: 230px;
+$loin-h: 310px;
+$pres-l: 340px;
+$pres-h: 520px;
+$flocons-loin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='310' fill='%23fff'%3E%3Ccircle cx='105' cy='172.3' r='1.1' opacity='0.4'/%3E%3Ccircle cx='204.1' cy='145' r='1.3' opacity='0.5'/%3E%3Ccircle cx='48.8' cy='158.5' r='0.9' opacity='0.4'/%3E%3Ccircle cx='142.3' cy='240' r='1.3' opacity='0.4'/%3E%3Ccircle cx='29.8' cy='98' r='1.1' opacity='0.4'/%3E%3Ccircle cx='29' cy='244.8' r='1.1' opacity='0.5'/%3E%3Ccircle cx='155.6' cy='22.1' r='0.9' opacity='0.4'/%3E%3Ccircle cx='216.3' cy='289.8' r='1.3' opacity='0.4'/%3E%3Ccircle cx='43.1' cy='14.4' r='0.9' opacity='0.4'/%3E%3Ccircle cx='106' cy='90.7' r='0.9' opacity='0.5'/%3E%3Ccircle cx='186.4' cy='215.3' r='1.1' opacity='0.6'/%3E%3C/svg%3E");
+$flocons-pres: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='520' fill='%23fff'%3E%3Ccircle cx='267.1' cy='162.1' r='2.3' opacity='.8'/%3E%3Ccircle cx='326.6' cy='116.6' r='1.9' opacity='.8'/%3E%3Ccircle cx='92.6' cy='396.3' r='1.9' opacity='.8'/%3E%3Ccircle cx='33.5' cy='55.1' r='2.3' opacity='.8'/%3E%3Ccircle cx='202.4' cy='195.9' r='1.5' opacity='.8'/%3E%3Ccircle cx='164.8' cy='297.3' r='2.3' opacity='.8'/%3E%3Ccircle cx='59.3' cy='464.2' r='1.5' opacity='.8'/%3E%3Ccircle cx='314' cy='451.1' r='1.5' opacity='.8'/%3E%3Ccircle cx='273.6' cy='308.2' r='1.5' opacity='.8'/%3E%3Ccircle cx='96.1' cy='232.9' r='2.3' opacity='.8'/%3E%3Ccircle cx='318.1' cy='20.6' r='1.5' opacity='.8'/%3E%3Ccircle cx='298.1' cy='378.5' r='1.9' opacity='.8'/%3E%3C/svg%3E");
+
+$asterisque: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' stroke='%23fff' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M7 1v12M1.8 4l10.4 6M1.8 10L12.2 4'/%3E%3C/svg%3E");
+
+.neige, .bonnet, .neige-bouton { display: none; }
+
+.noel {
+  .neige {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    &::before, &::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+    }
+    // Flocons lointains : petits, lents.
+    &::before {
+      top: -2 * $loin-h;
+      left: -$loin-l;
+      background-image: $flocons-loin;
+      animation: neige-loin 36s linear infinite;
+    }
+    // Flocons proches : plus gros, plus rapides.
+    &::after {
+      top: -2 * $pres-h;
+      left: -$pres-l;
+      background-image: $flocons-pres;
+      animation: neige-pres 36s linear infinite;
+    }
+  }
+  .flocon {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: var(--t);
+    height: var(--t);
+    background: $asterisque center / contain no-repeat;
+    opacity: 0.88;
+    animation: flocon var(--duree) linear var(--depart) infinite;
+    // Les suivants ne servent qu'aux bordures larges des grands ecrans.
+    @media (max-width: 1899px) { &:nth-child(n+10) { display: none; } }
+  }
+  &.sans-neige .neige { display: none; }
+
+  // La neige passe entre le fond et le texte.
+  .appel, .site-footer {
+    position: relative;
+    z-index: 0;
+    // Derriere du texte : petits flocons attenues seulement, pour ne pas gener la lecture.
+    .neige { opacity: 0.6; &::after { display: none; } }
+  }
+
+  // Bordures TEI : neige fixe dans la fenetre, par-dessus le balisage.
+  .neige--gauche, .neige--droite { display: none; }
+  @media (min-width: $bordure-min) {
+    body.avec-bordures::before, body.avec-bordures::after { z-index: -2; }
+    &:not(.sans-neige) {
+      .neige--gauche, .neige--droite {
+        display: block;
+        position: fixed;
+        width: calc((100% - 1140px) / 2 - 24px);
+      }
+      .neige--gauche { right: auto; }
+      .neige--droite {
+        left: auto;
+        // Motif decale : les deux bordures ne sont pas jumelles.
+        &::before { background-position: 90px 140px; }
+        &::after { background-position: 150px 230px; }
+      }
+    }
+  }
+
+  // Bonnet : bouton pose sur le haut du C, qui coupe ou relance la neige.
+  .site-header__logo { position: relative; }
+  .bonnet {
+    display: block;
+    position: absolute;
+    top: 1px;
+    left: 0;
+    width: 28px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    line-height: 0;
+    cursor: pointer;
+    svg { width: 100%; height: 100%; overflow: visible; }
+  }
+  .neige-bouton {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $blanc;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+    &:focus-visible { outline-color: $blanc; }
+  }
+}
+
+@keyframes neige-loin { to { transform: translate3d($loin-l, 2 * $loin-h, 0); } }
+// Chute et rotation ensemble ; le flocon repart hors champ, la boucle ne se voit pas.
+@keyframes flocon {
+  from { transform: translate3d(0, -20px, 0) rotate(0deg); }
+  to { transform: translate3d(var(--derive), calc(100vh + 20px), 0) rotate(var(--tours)); }
+}
+@keyframes neige-pres { to { transform: translate3d($pres-l, 2 * $pres-h, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  // En pause et non supprimee : les flocons restent repartis sur la hauteur.
+  .noel .neige::before, .noel .neige::after, .noel .flocon { animation-play-state: paused; }
+}
+@media print {
+  .noel .neige, .noel .bonnet { display: none !important; }
+}

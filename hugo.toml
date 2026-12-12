@@ -54,6 +54,13 @@ flyer_url = "documents/cartadata-flyer-a5.pdf"
 "images/realisations/illzach" = "Commune d'Illzach · CartaData"
 "images/realisations/iheid" = "IHEID · CartaData"
 
+# Habillage de Noël (assets/scss/_noel.scss) : neige et bonnet sur le logo. Dates MM-JJ lues dans
+# le navigateur : s'allume et s'éteint seul chaque année. actif = false pour tout retirer.
+[params.noel]
+actif = true
+debut = "12-01"
+fin = "01-06"
+
 [menus]
 # Philosophie « un clic » : chaque pôle OUVERT est directement dans le menu ; les pôles en
 # construction (annotation, numérisation) sont sur l'accueil et /poles/.
